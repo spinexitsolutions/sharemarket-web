@@ -50,7 +50,7 @@ export function Plans({ plans }: { plans: Plan[] }) {
                     ))}
                 </ul>
                 <div className="mt-10">
-                  <PillButton href="#cta" variant={p.highlighted ? "primary" : "ghost"}>
+                  <PillButton href={`/checkout/${p.id}`} variant={p.highlighted ? "primary" : "ghost"}>
                     {p.ctaLabel}
                   </PillButton>
                 </div>

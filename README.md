@@ -1,65 +1,91 @@
 # Nivesh — Share Market Website + CMS
 
-A dynamic, animation-heavy share market website built with **Next.js 16**, **Tailwind CSS v4**, **Framer Motion** and **Lenis** smooth scrolling, with a full **admin panel / CMS** to manage every piece of content.
+A dynamic, animation-heavy Indian share market website built with **Next.js 16**, **Tailwind CSS v4**, **Framer Motion**, **Lenis** and **TradingView Lightweight Charts**, with a full **admin panel / CMS**.
+
+Every feature works out of the box in **demo mode**. Paste API keys in **Admin → Integrations** to switch each one to live.
 
 ## Features
 
-**Website**
-- Cinematic hero: word-by-word blur text reveal, mouse-parallax glow orbs, cursor spotlight, 3D-tilt live portfolio card with an animated chart (1D/1W/1M/1Y), floating "top gainer" and "AI signal" cards, scroll-out blur choreography
-- Intro preloader (once per session), floating glass "island" navbar that hides on scroll, morphing hamburger + staggered full-screen mobile menu
-- Live ticker tape and markets board (tabs, search, breadth bar, sparklines, price-flash on tick) — prices refresh every 2.5 s
-- Scroll-driven manifesto where words un-blur and light up as you scroll
-- Asymmetric bento feature grid with cursor-follow glow and animated candles
-- Sticky horizontal-scroll "How it works" section
-- Animated stat counters, infinite testimonial marquees, pricing plans, FAQ accordion, newsletter CTA, giant parallax footer wordmark
-- Blog (`/blog`, `/blog/[slug]`) and full markets page (`/markets`)
+### Website
+- Cinematic home page: blur text reveal, parallax glow, 3D live portfolio card, ticker tape, scroll-reveal manifesto, bento features, horizontal-scroll steps, testimonials, IPO spotlight, toolkit, pricing, blog, FAQ, newsletter
+- **Live markets** board, plus a **stock page** for every symbol: candlestick/area chart (1D–5Y) with volume, live price, day range, key statistics, peers and JSON-LD for SEO
+- **Stock screener**: presets, plus filters for sector, P/E, ROE, dividend yield, market cap, change and price. Columns are sortable
+- **IPO centre** (open / upcoming / closed / listed, GMP, lot size, min investment)
+- **News** (live GNews headlines, or the site's own posts)
+- **Calculators**: SIP, lumpsum, goal planner, CAGR with animated growth charts
+- **AI research assistant** (Claude), grounded in current prices. Answers in English, Hindi or Hinglish
+- **User accounts**: sign-up with email OTP, login, password reset
+- **Paper trading** with ₹10,00,000 of virtual cash: buy/sell, holdings, P&L, orders
+- **Watchlist**, **price alerts** (in-app + email), **notifications** bell
+- **Subscriptions**: Razorpay checkout with server-side signature verification, or a demo checkout
+- Contact form, CMS-managed legal pages (Privacy, Terms, Disclaimer, Refund), dismissible demo banner
+- `sitemap.xml`, `robots.txt`, per-page metadata, Google Analytics
 
-**Admin panel** (`/admin`)
-- Password login with signed, httpOnly session cookie
-- Dashboard with stats, market snapshot and latest subscribers
-- Edit hero, manifesto, CTA and site settings
-- Full CRUD (add, duplicate, delete, drag-to-reorder) for stocks, blog posts, features, stats, steps, testimonials, plans and FAQs
+### Admin panel (`/admin`)
+- Dashboard: users, revenue, subscribers, integration status, market snapshot
+- **Integrations & API keys**: paste keys, test the connection, see live/demo status
+- **Users**: search, grant or remove plans, verify, disable, reset portfolio, delete, export CSV
+- **Payments**: revenue and full payment log
+- Content: hero, stats, manifesto, features, steps, testimonials, plans, FAQs, CTA, stocks, IPOs, blog posts, pages
 - Drag-to-reorder and toggle home page sections
-- Newsletter leads with CSV export
-- Every save is live on the website instantly
+- **Media library**: drag-and-drop image uploads, which also work directly from blog cover fields
+- Leads & contact messages (CSV export)
+- **Security**: change the admin password. Login is rate-limited
+
+## Integrations
+
+| Feature | Provider | Where to get a key | Without a key |
+|---|---|---|---|
+| Live prices & charts | Twelve Data (NSE/BSE plan) or Zerodha Kite Connect | twelvedata.com · kite.trade | Simulated prices |
+| Payments | Razorpay | Dashboard → Settings → API keys | Demo checkout |
+| Emails (OTP, alerts, receipts) | Resend | resend.com/api-keys | OTP shown on screen |
+| News | GNews | gnews.io | Shows your blog posts |
+| AI assistant | Anthropic (Claude) | console.anthropic.com | Rule-based answers |
+| Analytics | Google Analytics 4 | analytics.google.com | Off |
+
+Notes:
+- Kite access tokens expire daily, so paste a fresh one each morning. With Kite, charts stay simulated; Twelve Data supplies candle history too.
+- If a provider fails, the site falls back to the simulator automatically instead of breaking.
+- Keys are stored in `data/integrations.json` (git-ignored) and are only ever shown masked in the admin. Environment variables (see `.env.example`) override them.
 
 ## Getting started
 
 ```bash
 npm install
-cp .env.example .env.local   # then set ADMIN_PASSWORD and AUTH_SECRET
+cp .env.example .env.local   # set ADMIN_PASSWORD and AUTH_SECRET
 npm run dev                  # http://localhost:3000
 ```
 
-Admin panel: http://localhost:3000/admin (default password `admin123` — **change it** via `ADMIN_PASSWORD`).
+Admin: http://localhost:3000/admin (default password `admin123`; change it in Admin → Security).
 
-Production:
+Production: `npm run build && npm start`.
 
-```bash
-npm run build
-npm start
-```
+## Data storage
 
-## How content is stored
+Everything lives in `data/`:
 
-- `data/seed.json` — default demo content (committed)
-- `data/content.json` — your edits from the admin panel (created on first save, git-ignored)
-- `data/leads.json` — newsletter subscribers (git-ignored)
+| File | Contents |
+|---|---|
+| `seed.json` | Default demo content (committed) |
+| `content.json` | Your CMS edits |
+| `app.json` | Users, portfolios, alerts, payments |
+| `integrations.json` | API keys |
+| `admin.json` | Admin password hash |
+| `leads.json` | Newsletter and contact messages |
+| `uploads/` | Uploaded images |
 
-This file-based store works on any Node server or VPS with a persistent disk. For serverless hosts with a read-only filesystem (e.g. Vercel), swap the functions in `lib/store.ts` for a database (Postgres, MongoDB, Supabase…) — the rest of the app does not need to change.
-
-## Market data
-
-Prices are **simulated** (`lib/market.ts`): a deterministic random walk around each stock's base price set in the admin panel, so every visitor sees the same smoothly moving market without API keys. To use real data, replace `buildQuotes` with a call to your market-data provider and keep the same `Quote` shape.
+All of these except `seed.json` are git-ignored. This works on any Node server or VPS with a persistent disk. Back up the `data/` folder. On serverless hosts with a read-only filesystem (e.g. Vercel), replace `lib/json-file.ts` / `lib/store.ts` / `lib/users.ts` with a database.
 
 ## Project structure
 
 ```
-app/(site)/        public pages (home, markets, blog)
-app/admin/         login + protected CMS panel
-app/api/           market feed, leads, admin content APIs
-components/site/   website sections
-components/admin/  CMS editors
-components/ui/     animation primitives (BlurText, Reveal, Magnetic, Counter…)
-lib/               types, schema, store, auth, market simulation
+app/(site)/          public pages (home, markets, stocks, screener, ipo, news, tools, assistant, account, checkout…)
+app/admin/           login + protected CMS
+app/api/             market, candles, news, ai, auth, me/*, checkout, admin/*
+components/site      website sections & providers
+components/stock     chart + trade/alert panels
+components/account   user dashboard
+components/pages     screener, IPO, calculators, assistant, checkout
+components/admin     CMS editors
+lib/                 store, users, auth, integrations, market data, payments, email, ai
 ```

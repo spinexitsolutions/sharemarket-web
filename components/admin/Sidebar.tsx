@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Icon } from "../ui/Icon";
 
 const GROUPS = [
-  { title: "Overview", items: [["Dashboard", "/admin", "grid"], ["Leads & subscribers", "/admin/leads", "mail"]] },
+  { title: "Overview", items: [["Dashboard", "/admin", "grid"], ["Users", "/admin/users", "user"], ["Payments", "/admin/payments", "wallet"], ["Leads & messages", "/admin/leads", "mail"]] },
   {
     title: "Home page",
     items: [
@@ -22,8 +22,24 @@ const GROUPS = [
       ["Call to action", "/admin/cta", "bolt"],
     ],
   },
-  { title: "Content", items: [["Stocks & indices", "/admin/stocks", "chart"], ["Blog posts", "/admin/posts", "doc"]] },
-  { title: "System", items: [["Site settings", "/admin/settings", "settings"]] },
+  {
+    title: "Content",
+    items: [
+      ["Stocks & indices", "/admin/stocks", "chart"],
+      ["IPOs", "/admin/ipos", "bolt"],
+      ["Blog posts", "/admin/posts", "doc"],
+      ["Pages (legal)", "/admin/pages", "doc"],
+      ["Media library", "/admin/media", "layers"],
+    ],
+  },
+  {
+    title: "System",
+    items: [
+      ["Integrations & API keys", "/admin/integrations", "globe"],
+      ["Site settings", "/admin/settings", "settings"],
+      ["Security", "/admin/security", "shield"],
+    ],
+  },
 ] as const;
 
 export function Sidebar({ siteName }: { siteName: string }) {

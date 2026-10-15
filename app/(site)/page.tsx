@@ -12,6 +12,8 @@ import { Stats } from "@/components/site/Stats";
 import { Steps } from "@/components/site/Steps";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Ticker } from "@/components/site/Ticker";
+import { IpoSpotlight } from "@/components/site/IpoSpotlight";
+import { ToolsTeaser } from "@/components/site/ToolsTeaser";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +32,8 @@ export default async function Home() {
     insights: () => <Insights posts={c.posts} />,
     faq: () => <Faq faqs={c.faqs} email={c.settings.email} />,
     cta: () => <Cta data={c.cta} />,
+    ipo: () => <IpoSpotlight ipos={c.ipos} />,
+    tools: () => <ToolsTeaser />,
   };
 
   return (

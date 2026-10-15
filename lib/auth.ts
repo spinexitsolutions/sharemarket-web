@@ -1,16 +1,15 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
+import { readJson, writeJson } from "./json-file";
+import { hashPassword, verifyPassword } from "./users";
 
 export const SESSION_COOKIE = "nivesh_admin";
 const MAX_AGE = 60 * 60 * 24 * 7;
+const ADMIN_FILE = "admin.json";
 
 function secret() {
   return process.env.AUTH_SECRET || "dev-only-secret-change-me";
-}
-
-export function adminPassword() {
-  return process.env.ADMIN_PASSWORD || "admin123";
 }
 
 function sign(payload: string) {
@@ -23,20 +22,34 @@ function safeEqual(a: string, b: string) {
   return ab.length === bb.length && timingSafeEqual(ab, bb);
 }
 
-export function checkPassword(input: string) {
-  return safeEqual(sign(input), sign(adminPassword()));
+/** A password changed from the admin panel takes precedence over ADMIN_PASSWORD. */
+export async function checkPassword(input: string) {
+  const stored = await readJson<{ passwordHash?: string }>(ADMIN_FILE);
+  if (stored?.passwordHash) return verifyPassword(input, stored.passwordHash);
+  return safeEqual(sign(input), sign(process.env.ADMIN_PASSWORD || "admin123"));
 }
 
-export function createSessionToken() {
-  const exp = String(Date.now() + MAX_AGE * 1000);
-  return `${exp}.${sign(exp)}`;
+export async function setAdminPassword(next: string) {
+  // Rotating the version invalidates existing admin sessions.
+  await writeJson(ADMIN_FILE, { passwordHash: hashPassword(next), version: Date.now() });
 }
 
-export function verifySessionToken(token: string | undefined) {
+async function sessionVersion() {
+  return String((await readJson<{ version?: number }>(ADMIN_FILE))?.version ?? 0);
+}
+
+export async function createSessionToken() {
+  const payload = `${Date.now() + MAX_AGE * 1000}.${await sessionVersion()}`;
+  return `${payload}.${sign(payload)}`;
+}
+
+export async function verifySessionToken(token: string | undefined) {
   if (!token) return false;
-  const [exp, sig] = token.split(".");
-  if (!exp || !sig || !safeEqual(sig, sign(exp))) return false;
-  return Number(exp) > Date.now();
+  const parts = token.split(".");
+  if (parts.length !== 3) return false;
+  const [exp, ver, sig] = parts;
+  if (!safeEqual(sig, sign(`${exp}.${ver}`))) return false;
+  return Number(exp) > Date.now() && ver === (await sessionVersion());
 }
 
 export async function isAdmin() {

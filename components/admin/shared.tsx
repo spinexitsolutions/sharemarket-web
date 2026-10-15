@@ -129,6 +129,9 @@ export function FieldInput({ field, value, onChange }: { field: Field; value: un
         </select>
       );
       break;
+    case "image":
+      input = <ImageInput id={id} value={String(value ?? "")} onChange={onChange} />;
+      break;
     case "date":
       input = <input id={id} type="date" className="field" value={String(value ?? "")} onChange={(e) => onChange(e.target.value)} />;
       break;
@@ -142,6 +145,46 @@ export function FieldInput({ field, value, onChange }: { field: Field; value: un
       </label>
       {input}
       {field.help && <p className="mt-1.5 text-xs text-mute">{field.help}</p>}
+    </div>
+  );
+}
+
+function ImageInput({ id, value, onChange }: { id: string; value: string; onChange: (v: unknown) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  return (
+    <div className="flex gap-3">
+      {value && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={value} alt="" className="h-12 w-16 shrink-0 rounded-lg object-cover hairline" />
+      )}
+      <div className="flex-1">
+        <div className="flex gap-2">
+          <input id={id} className="field" placeholder="https://… or upload" value={value} onChange={(e) => onChange(e.target.value)} />
+          <label className="flex shrink-0 cursor-pointer items-center rounded-xl bg-white/[0.06] px-4 text-sm hover:bg-white/10">
+            {busy ? "…" : "Upload"}
+            <input
+              type="file"
+              accept="image/*"
+              hidden
+              onChange={async (e) => {
+                const f = e.target.files?.[0];
+                if (!f) return;
+                setBusy(true);
+                setErr("");
+                const fd = new FormData();
+                fd.append("file", f);
+                const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+                const out = await res.json().catch(() => ({}));
+                if (res.ok) onChange(out.url);
+                else setErr(out.error ?? "Upload failed");
+                setBusy(false);
+              }}
+            />
+          </label>
+        </div>
+        {err && <p className="mt-1 text-xs text-down">{err}</p>}
+      </div>
     </div>
   );
 }

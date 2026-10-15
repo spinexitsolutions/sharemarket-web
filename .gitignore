@@ -8,3 +8,8 @@ next-env.d.ts
 # runtime CMS data (seeded from data/seed.json on first run)
 data/content.json
 data/leads.json
+data/integrations.json
+data/app.json
+data/admin.json
+data/uploads/
+data/*.tmp

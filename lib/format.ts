@@ -15,3 +15,8 @@ export function formatDate(d: string) {
 export function cn(...c: (string | false | null | undefined)[]) {
   return c.filter(Boolean).join(" ");
 }
+
+/** ₹ amount with the sign in front of the symbol: -₹1,234.50 / +₹1,234.50 */
+export function formatInr(n: number, signed = false) {
+  return `${n < 0 ? "-" : signed ? "+" : ""}₹${formatPrice(Math.abs(n))}`;
+}

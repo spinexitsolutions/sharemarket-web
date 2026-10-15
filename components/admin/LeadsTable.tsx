@@ -25,7 +25,7 @@ export function LeadsTable({ initial }: { initial: Lead[] }) {
 
   return (
     <div>
-      <PageHeader title="Leads & subscribers" description="Everyone who joined the newsletter from the website.">
+      <PageHeader title="Leads & messages" description="Newsletter subscribers and contact-form messages from the website.">
         <Button onClick={exportCsv} disabled={!leads.length}>
           Export CSV
         </Button>
@@ -44,7 +44,11 @@ export function LeadsTable({ initial }: { initial: Lead[] }) {
             <tbody className="divide-y divide-white/[0.05]">
               {leads.map((l) => (
                 <tr key={l.id} className="hover:bg-white/[0.02]">
-                  <td className="px-6 py-4">{l.email}</td>
+                  <td className="px-6 py-4">
+                    <p>{l.email}</p>
+                    {l.name && <p className="text-xs text-mute">{l.name}</p>}
+                    {l.message && <p className="mt-1 max-w-md whitespace-pre-wrap text-xs text-bone/70">{l.message}</p>}
+                  </td>
                   <td className="px-6 py-4">
                     <span className="rounded-full bg-up/10 px-2.5 py-1 text-xs text-up">{l.type}</span>
                   </td>

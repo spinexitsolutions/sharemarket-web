@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import type { Settings } from "@/lib/types";
 
-export function Footer({ settings }: { settings: Settings }) {
+export function Footer({ settings, pages }: { settings: Settings; pages: { slug: string; title: string }[] }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
   const y = useTransform(scrollYProgress, [0, 1], ["60%", "0%"]);
@@ -30,13 +30,32 @@ export function Footer({ settings }: { settings: Settings }) {
           <div>
             <p className="text-[11px] uppercase tracking-[0.2em] text-mute">Product</p>
             <ul className="mt-4 space-y-3 text-bone/70">
-              <li><Link className="hover:text-bone" href="/markets">Live markets</Link></li>
-              <li><Link className="hover:text-bone" href="/#features">Features</Link></li>
-              <li><Link className="hover:text-bone" href="/#plans">Pricing</Link></li>
-              <li><Link className="hover:text-bone" href="/blog">Insights</Link></li>
+              {[
+                ["Live markets", "/markets"],
+                ["Screener", "/screener"],
+                ["IPOs", "/ipo"],
+                ["Calculators", "/tools"],
+                ["AI assistant", "/assistant"],
+                ["Pricing", "/#plans"],
+                ["Insights", "/blog"],
+                ["News", "/news"],
+              ].map(([l, h]) => (
+                <li key={h}>
+                  <Link className="hover:text-bone" href={h}>{l}</Link>
+                </li>
+              ))}
             </ul>
           </div>
           <div>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-mute">Company</p>
+            <ul className="mb-8 mt-4 space-y-3 text-bone/70">
+              <li><Link className="hover:text-bone" href="/contact">Contact</Link></li>
+              {pages.map((p) => (
+                <li key={p.slug}>
+                  <Link className="hover:text-bone" href={`/p/${p.slug}`}>{p.title}</Link>
+                </li>
+              ))}
+            </ul>
             <p className="text-[11px] uppercase tracking-[0.2em] text-mute">Social</p>
             <ul className="mt-4 space-y-3 text-bone/70">
               {socials.map(([label, href]) => (

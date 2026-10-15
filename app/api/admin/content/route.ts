@@ -31,7 +31,7 @@ export async function PUT(req: Request) {
   if (isCollection) {
     if (!Array.isArray(value)) return NextResponse.json({ error: "Expected a list" }, { status: 400 });
     value = value.map((item: Record<string, unknown>) => ({ ...item, id: String(item.id || crypto.randomUUID()) }));
-    if (key === "posts") {
+    if (key === "posts" || key === "pages") {
       const seen = new Set<string>();
       for (const p of value as { slug: string; title: string }[]) {
         let slug = slugify(p.slug || p.title);

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { formatPct, formatPrice } from "@/lib/format";
@@ -92,8 +93,8 @@ export function MarketsBoard({ heading = true, limit }: { heading?: boolean; lim
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.6, ease: EXPO }}
-                    className="grid grid-cols-12 items-center gap-2 px-4 py-4 transition-colors duration-500 hover:bg-white/[0.02] md:px-6"
                   >
+                    <Link href={`/stocks/${encodeURIComponent(q.symbol)}`} className="grid grid-cols-12 items-center gap-2 px-4 py-4 transition-colors duration-500 hover:bg-white/[0.03] md:px-6">
                     <div className="col-span-7 flex items-center gap-3 md:col-span-4">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] font-mono text-[11px] text-bone/70 hairline">
                         {q.symbol.slice(0, 2)}
@@ -124,6 +125,7 @@ export function MarketsBoard({ heading = true, limit }: { heading?: boolean; lim
                     <div className="col-span-2 hidden justify-end md:flex">
                       <Sparkline data={q.spark} up={up} />
                     </div>
+                    </Link>
                   </motion.li>
                 );
               })}

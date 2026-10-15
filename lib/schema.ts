@@ -1,6 +1,6 @@
 import type { CollectionKey, SingletonKey } from "./types";
 
-export type FieldType = "text" | "textarea" | "number" | "boolean" | "select" | "date" | "url";
+export type FieldType = "text" | "textarea" | "number" | "boolean" | "select" | "date" | "url" | "image";
 
 export interface Field {
   name: string;
@@ -86,6 +86,7 @@ export const singletons: Record<SingletonKey, SingletonSchema> = {
       { name: "linkedin", label: "LinkedIn URL", type: "url" },
       { name: "youtube", label: "YouTube URL", type: "url" },
       { name: "disclaimer", label: "Footer disclaimer", type: "textarea", rows: 4, full: true },
+      { name: "demoBanner", label: "Top banner text (leave empty to hide)", type: "text", full: true },
     ],
   },
 };
@@ -104,7 +105,11 @@ export const collections: Record<CollectionKey, CollectionSchema> = {
       { name: "exchange", label: "Exchange", type: "select", options: ["NSE", "BSE"] },
       { name: "kind", label: "Type", type: "select", options: ["stock", "index"] },
       { name: "sector", label: "Sector", type: "text" },
-      { name: "price", label: "Base price (₹)", type: "number" },
+      { name: "price", label: "Base price (₹)", type: "number", help: "Used by the simulator when no live data provider is connected" },
+      { name: "providerSymbol", label: "Provider symbol (optional)", type: "text", help: "Override for the live API, e.g. NSE:NIFTY BANK for Kite or RELIANCE for Twelve Data" },
+      { name: "marketCap", label: "Market cap (₹ Cr, optional)", type: "number" },
+      { name: "pe", label: "P/E ratio (optional)", type: "number" },
+      { name: "about", label: "About the company", type: "textarea", rows: 4, full: true },
     ],
   },
   posts: {
@@ -122,7 +127,7 @@ export const collections: Record<CollectionKey, CollectionSchema> = {
       { name: "date", label: "Publish date", type: "date" },
       { name: "readTime", label: "Read time (min)", type: "number" },
       { name: "published", label: "Published", type: "boolean" },
-      { name: "cover", label: "Cover image URL (optional)", type: "url", full: true, help: "Leave empty for an auto-generated gradient cover" },
+      { name: "cover", label: "Cover image (optional)", type: "image", full: true, help: "Upload or paste a URL. Leave empty for an auto-generated gradient cover." },
       { name: "excerpt", label: "Excerpt", type: "textarea", rows: 2, full: true },
       { name: "content", label: "Content", type: "textarea", rows: 14, full: true, help: "Separate paragraphs with a blank line. Lines starting with ## become headings." },
     ],
@@ -197,6 +202,42 @@ export const collections: Record<CollectionKey, CollectionSchema> = {
       { name: "features", label: "Features (one per line)", type: "textarea", rows: 6, full: true },
     ],
   },
+  ipos: {
+    kind: "collection",
+    label: "IPOs",
+    description: "Upcoming, open and recently listed IPOs shown on /ipo.",
+    titleField: "name",
+    subtitleField: "status",
+    newItem: { name: "New IPO", symbol: "", status: "upcoming", openDate: "", closeDate: "", listingDate: "", priceBand: "₹100 – ₹110", lotSize: 100, issueSize: "₹500 Cr", gmp: 0, subscription: "", about: "" },
+    fields: [
+      { name: "name", label: "Company name", type: "text" },
+      { name: "symbol", label: "Symbol", type: "text" },
+      { name: "status", label: "Status", type: "select", options: ["upcoming", "open", "closed", "listed"] },
+      { name: "priceBand", label: "Price band", type: "text" },
+      { name: "openDate", label: "Open date", type: "date" },
+      { name: "closeDate", label: "Close date", type: "date" },
+      { name: "listingDate", label: "Listing date", type: "date" },
+      { name: "lotSize", label: "Lot size (shares)", type: "number" },
+      { name: "issueSize", label: "Issue size", type: "text" },
+      { name: "gmp", label: "Grey market premium (₹)", type: "number" },
+      { name: "subscription", label: "Subscription (e.g. 45.2x)", type: "text" },
+      { name: "about", label: "About", type: "textarea", rows: 4, full: true },
+    ],
+  },
+  pages: {
+    kind: "collection",
+    label: "Pages",
+    description: "Standalone pages such as Privacy Policy, Terms and Disclaimer. Served at /p/your-slug.",
+    titleField: "title",
+    subtitleField: "slug",
+    newItem: { slug: "new-page", title: "New page", content: "", showInFooter: true },
+    fields: [
+      { name: "title", label: "Title", type: "text" },
+      { name: "slug", label: "URL slug", type: "text" },
+      { name: "showInFooter", label: "Show link in footer", type: "boolean" },
+      { name: "content", label: "Content", type: "textarea", rows: 18, full: true, help: "Blank line = new paragraph. Lines starting with ## become headings." },
+    ],
+  },
   faqs: {
     kind: "collection",
     label: "FAQs",
@@ -222,4 +263,6 @@ export const SECTION_LABELS: Record<string, string> = {
   insights: "Latest insights (blog)",
   faq: "FAQ",
   cta: "Newsletter CTA",
+  ipo: "IPO spotlight",
+  tools: "Calculators teaser",
 };

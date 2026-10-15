@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { formatPct, formatPrice } from "@/lib/format";
 import { useQuotes } from "./QuotesProvider";
 
@@ -15,7 +16,7 @@ export function Ticker() {
             const up = q.changePct >= 0;
             const flash = ticks[q.symbol];
             return (
-              <div key={`${q.symbol}-${i}`} className="flex items-center gap-3 whitespace-nowrap text-sm">
+              <Link href={`/stocks/${encodeURIComponent(q.symbol)}`} key={`${q.symbol}-${i}`} className="flex items-center gap-3 whitespace-nowrap text-sm hover:opacity-80">
                 <span className="font-medium tracking-tight">{q.symbol}</span>
                 <span
                   className={`font-mono tabular-nums transition-colors duration-1000 ${
@@ -29,7 +30,7 @@ export function Ticker() {
                   {formatPct(q.changePct)}
                 </span>
                 <span className="ml-6 h-1 w-1 rounded-full bg-white/15" />
-              </div>
+              </Link>
             );
           })}
         </div>
