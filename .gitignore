@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.env
+# runtime CMS data (seeded from data/seed.json on first run)
+data/content.json
+data/leads.json

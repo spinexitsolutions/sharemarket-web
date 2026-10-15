@@ -1,0 +1,111 @@
+{
+  "settings": {
+    "siteName": "Nivesh",
+    "tagline": "Market intelligence for the calm investor.",
+    "email": "hello@nivesh.in",
+    "phone": "+91 98765 43210",
+    "address": "Bandra Kurla Complex, Mumbai 400051",
+    "twitter": "https://x.com",
+    "instagram": "https://instagram.com",
+    "linkedin": "https://linkedin.com",
+    "youtube": "https://youtube.com",
+    "disclaimer": "Investments in securities market are subject to market risks. Read all the related documents carefully before investing. Prices shown on this site are simulated for demonstration and are not investment advice.",
+    "sections": [
+      { "id": "ticker", "enabled": true },
+      { "id": "stats", "enabled": true },
+      { "id": "manifesto", "enabled": true },
+      { "id": "features", "enabled": true },
+      { "id": "markets", "enabled": true },
+      { "id": "steps", "enabled": true },
+      { "id": "testimonials", "enabled": true },
+      { "id": "plans", "enabled": true },
+      { "id": "insights", "enabled": true },
+      { "id": "faq", "enabled": true },
+      { "id": "cta", "enabled": true }
+    ]
+  },
+  "hero": {
+    "eyebrow": "Live intelligence · NSE & BSE",
+    "titleLine1": "Invest with",
+    "titleAccent": "clarity,",
+    "titleLine3": "not noise.",
+    "subtitle": "Real-time signals, research-grade screeners and a portfolio that explains itself. Built for Indian investors who want to think in years, not minutes.",
+    "primaryLabel": "Start investing",
+    "primaryHref": "#plans",
+    "secondaryLabel": "Explore markets",
+    "secondaryHref": "/markets",
+    "trustText": "Trusted by 2.4 lakh+ investors across India",
+    "portfolioLabel": "Your portfolio",
+    "portfolioValue": 1284560
+  },
+  "manifesto": {
+    "eyebrow": "Our belief",
+    "text": "Markets reward *patience,* not panic. We strip away the flashing numbers and the fear of missing out, and give you a *quiet* room to think. Every chart, every alert and every insight is designed to help you make *one* good decision instead of a hundred anxious ones."
+  },
+  "cta": {
+    "eyebrow": "Begin today",
+    "title": "Your next decade of wealth starts with one calm decision.",
+    "subtitle": "Join the weekly brief. One email every Sunday, the five charts that matter, zero noise.",
+    "buttonLabel": "Subscribe"
+  },
+  "stats": [
+    { "id": "s1", "value": 2.4, "prefix": "", "suffix": "L+", "decimals": 1, "label": "Active investors" },
+    { "id": "s2", "value": 1850, "prefix": "₹", "suffix": "Cr", "decimals": 0, "label": "Assets tracked" },
+    { "id": "s3", "value": 99.98, "prefix": "", "suffix": "%", "decimals": 2, "label": "Platform uptime" },
+    { "id": "s4", "value": 40, "prefix": "", "suffix": "ms", "decimals": 0, "label": "Quote latency" }
+  ],
+  "features": [
+    { "id": "f1", "title": "Signals that explain themselves", "description": "Every alert comes with the why: volume, breadth, sector rotation and the three numbers you actually need to read.", "icon": "spark", "size": "lg" },
+    { "id": "f2", "title": "Research-grade screeners", "description": "200+ fundamental and technical filters. Save, share and get notified when a stock enters your screen.", "icon": "layers", "size": "md" },
+    { "id": "f3", "title": "Bank-grade security", "description": "SEBI-compliant, 256-bit encryption and two-factor login on every device.", "icon": "shield", "size": "sm" },
+    { "id": "f4", "title": "Portfolio X-ray", "description": "See overlap, sector concentration and true XIRR across all your demat accounts in one view.", "icon": "target", "size": "sm" },
+    { "id": "f5", "title": "AI research copilot", "description": "Ask anything about a company's annual report and get a sourced answer in seconds.", "icon": "brain", "size": "md" },
+    { "id": "f6", "title": "Calm alerts", "description": "Price, news and results alerts batched intelligently, so your phone stays quiet until it matters.", "icon": "bell", "size": "sm" },
+    { "id": "f7", "title": "Tax P&L in one tap", "description": "Capital gains, STT and dividend income summarised and ready for your ITR filing.", "icon": "wallet", "size": "sm" }
+  ],
+  "steps": [
+    { "id": "st1", "title": "Open your account", "description": "Paperless KYC with Aadhaar and PAN. You are ready to invest in under 10 minutes." },
+    { "id": "st2", "title": "Link your demat", "description": "Connect existing holdings from any broker. We import, reconcile and analyse automatically." },
+    { "id": "st3", "title": "Build your watchlist", "description": "Start from curated themes or our screeners, and let signals do the watching for you." },
+    { "id": "st4", "title": "Invest with conviction", "description": "Place orders, set SIPs and rebalance with one tap, backed by research you understand." }
+  ],
+  "stocks": [
+    { "id": "k1", "symbol": "NIFTY 50", "name": "Nifty 50 Index", "exchange": "NSE", "sector": "Index", "kind": "index", "price": 25480.65 },
+    { "id": "k2", "symbol": "SENSEX", "name": "S&P BSE Sensex", "exchange": "BSE", "sector": "Index", "kind": "index", "price": 83412.3 },
+    { "id": "k3", "symbol": "BANKNIFTY", "name": "Nifty Bank Index", "exchange": "NSE", "sector": "Index", "kind": "index", "price": 56210.45 },
+    { "id": "k4", "symbol": "RELIANCE", "name": "Reliance Industries", "exchange": "NSE", "sector": "Energy", "kind": "stock", "price": 2985.4 },
+    { "id": "k5", "symbol": "TCS", "name": "Tata Consultancy Services", "exchange": "NSE", "sector": "IT", "kind": "stock", "price": 4126.75 },
+    { "id": "k6", "symbol": "HDFCBANK", "name": "HDFC Bank", "exchange": "NSE", "sector": "Banking", "kind": "stock", "price": 1742.1 },
+    { "id": "k7", "symbol": "INFY", "name": "Infosys", "exchange": "NSE", "sector": "IT", "kind": "stock", "price": 1912.35 },
+    { "id": "k8", "symbol": "ICICIBANK", "name": "ICICI Bank", "exchange": "NSE", "sector": "Banking", "kind": "stock", "price": 1318.9 },
+    { "id": "k9", "symbol": "TATAMOTORS", "name": "Tata Motors", "exchange": "NSE", "sector": "Auto", "kind": "stock", "price": 948.6 },
+    { "id": "k10", "symbol": "ADANIENT", "name": "Adani Enterprises", "exchange": "NSE", "sector": "Infra", "kind": "stock", "price": 3105.2 },
+    { "id": "k11", "symbol": "BHARTIARTL", "name": "Bharti Airtel", "exchange": "NSE", "sector": "Telecom", "kind": "stock", "price": 1689.45 },
+    { "id": "k12", "symbol": "ITC", "name": "ITC Ltd", "exchange": "NSE", "sector": "FMCG", "kind": "stock", "price": 486.3 },
+    { "id": "k13", "symbol": "SBIN", "name": "State Bank of India", "exchange": "NSE", "sector": "Banking", "kind": "stock", "price": 842.15 },
+    { "id": "k14", "symbol": "LT", "name": "Larsen & Toubro", "exchange": "NSE", "sector": "Infra", "kind": "stock", "price": 3712.8 }
+  ],
+  "testimonials": [
+    { "id": "t1", "name": "Ananya Iyer", "role": "Product designer, Bengaluru", "quote": "For the first time, I actually understand why my portfolio moves. The signals read like a friend explaining the market.", "rating": 5 },
+    { "id": "t2", "name": "Rohit Malhotra", "role": "Chartered accountant, Delhi", "quote": "The portfolio X-ray found 38% overlap across my mutual funds. That one insight paid for a decade of subscription.", "rating": 5 },
+    { "id": "t3", "name": "Fatima Shaikh", "role": "Doctor, Pune", "quote": "Calm alerts changed everything. I check the market once a day now and my returns are better than ever.", "rating": 5 },
+    { "id": "t4", "name": "Vikram Rao", "role": "Founder, Hyderabad", "quote": "The AI copilot reads annual reports faster than my analyst. Sourced answers, no hallucinated numbers.", "rating": 4 },
+    { "id": "t5", "name": "Meera Joshi", "role": "Teacher, Jaipur", "quote": "Started my first SIP here. The onboarding felt like a guided conversation instead of a form.", "rating": 5 }
+  ],
+  "plans": [
+    { "id": "p1", "name": "Starter", "price": 0, "period": "forever", "description": "Everything you need to begin.", "features": "Live NSE & BSE quotes\n3 saved screeners\nWeekly market brief\nBasic portfolio tracking", "highlighted": false, "ctaLabel": "Start free" },
+    { "id": "p2", "name": "Pro", "price": 499, "period": "month", "description": "For investors who want an edge.", "features": "Everything in Starter\nUnlimited screeners & alerts\nPortfolio X-ray\nAI research copilot\nPriority support", "highlighted": true, "ctaLabel": "Go Pro" },
+    { "id": "p3", "name": "Wealth", "price": 1999, "period": "month", "description": "A research desk in your pocket.", "features": "Everything in Pro\nDedicated relationship manager\nQuarterly portfolio review\nTax-loss harvesting reports", "highlighted": false, "ctaLabel": "Talk to us" }
+  ],
+  "faqs": [
+    { "id": "q1", "question": "Is Nivesh a SEBI-registered platform?", "answer": "Yes. Our research is published under a SEBI-registered research analyst licence and broking is offered through a registered partner. Registration numbers are listed in the footer." },
+    { "id": "q2", "question": "Can I connect my existing demat account?", "answer": "Absolutely. We support holdings import from all major Indian brokers and depositories through CDSL and NSDL consolidated statements." },
+    { "id": "q3", "question": "How real-time are the prices?", "answer": "Pro and Wealth plans receive tick-by-tick data from the exchanges. The free plan shows quotes with a short delay." },
+    { "id": "q4", "question": "Can I cancel anytime?", "answer": "Yes. Plans are month to month with no lock-in. Cancel from settings in one tap and you keep access until the end of the billing period." }
+  ],
+  "posts": [
+    { "id": "b1", "slug": "why-sip-beats-timing-the-market", "title": "Why a boring SIP beats timing the market", "excerpt": "We looked at 20 years of Nifty data. The investors who did nothing clever won.", "content": "Every investor dreams of buying the bottom and selling the top. The data says almost nobody manages it.\n\nWe simulated a monthly SIP in the Nifty 50 from 2005 to 2025 and compared it against a perfectly informed investor who only bought at the lowest close of each year. The difference in final value was under 9 percent.\n\nMeanwhile, an investor who missed just the 10 best days of the market in that period would have ended with nearly half the wealth.\n\nThe lesson is simple: time in the market matters far more than timing the market. Automate, stay invested and let compounding do the heavy lifting.", "category": "Strategy", "cover": "", "author": "Research Desk", "date": "2026-10-10", "readTime": 5, "published": true },
+    { "id": "b2", "slug": "reading-an-annual-report-in-20-minutes", "title": "How to read an annual report in 20 minutes", "excerpt": "Skip the glossy pages. These are the five sections that tell you everything.", "content": "Annual reports run into hundreds of pages, but most of the signal lives in a handful of sections.\n\nStart with the cash flow statement. Profits can be managed, cash is much harder to fake. Then read the management discussion and analysis for tone and specificity.\n\nNext, check related party transactions and contingent liabilities in the notes. Finally, compare the auditor's report with last year's for any new qualifications.\n\nDo this for three companies and you will already read reports better than most of the market.", "category": "Education", "cover": "", "author": "Priya Nair", "date": "2026-10-03", "readTime": 7, "published": true },
+    { "id": "b3", "slug": "sector-rotation-q3-2026", "title": "Sector rotation: where money moved in Q3", "excerpt": "Banks cooled, capital goods heated up, and IT quietly found a floor.", "content": "Institutional flows in the third quarter told a clear story of rotation rather than retreat.\n\nPrivate banks saw steady outflows as credit growth moderated, while capital goods and defence names attracted the largest net inflows on the back of a strong order pipeline.\n\nIT services, after four quarters of underperformance, saw valuations stabilise as deal wins picked up.\n\nWe are watching breadth closely. A rotation with broad participation is healthy; one carried by a handful of names is not.", "category": "Markets", "cover": "", "author": "Research Desk", "date": "2026-09-28", "readTime": 4, "published": true }
+  ]
+}
