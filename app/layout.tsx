@@ -17,7 +17,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Hide the intro preloader before hydration on repeat visits (prevents a flash). */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem("preloaded"))document.documentElement.classList.add("preloaded")}catch(e){}` }} />
+      </head>
       <body>{children}</body>
     </html>
   );

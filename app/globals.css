@@ -159,3 +159,5 @@ select.field option { background: #111; }
 .prose-chat ul { list-style: disc; padding-left: 1.2rem; }
 .prose-chat li + li { margin-top: 0.25rem; }
 .prose-chat strong { color: var(--color-bone); font-weight: 600; }
+
+.preloaded .preloader { display: none; }
