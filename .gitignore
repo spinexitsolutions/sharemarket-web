@@ -13,3 +13,5 @@ data/app.json
 data/admin.json
 data/uploads/
 data/*.tmp
+.vercel
+.env*
