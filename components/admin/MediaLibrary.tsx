@@ -58,7 +58,7 @@ export function MediaLibrary({ initial }: { initial: File_[] }) {
         }}
         className={`rounded-[2rem] border-2 border-dashed p-10 text-center text-sm transition-colors ${drag ? "border-up bg-up/5 text-up" : "border-white/10 text-mute"}`}
       >
-        Drag & drop images here (PNG, JPG, WEBP, GIF · max 5 MB)
+        Drag & drop images here (PNG, JPG, WEBP, GIF · max 4 MB)
       </div>
       <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {files.map((f) => (

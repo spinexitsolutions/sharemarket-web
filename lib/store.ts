@@ -1,15 +1,14 @@
 import "server-only";
-import { promises as fs } from "fs";
-import path from "path";
-import { DATA_DIR, readJson, serialize, writeJson } from "./json-file";
+import { deleteJson, readJson, serialize, writeJson } from "./json-file";
 import type { Content, ContentKey, Lead } from "./types";
+import seedJson from "../data/seed.json";
 
 const CONTENT_FILE = "content.json";
-const SEED_FILE = "seed.json";
 const LEADS_FILE = "leads.json";
 
 export async function getContent(): Promise<Content> {
-  const seed = (await readJson<Content>(SEED_FILE))!;
+  // The seed ships inside the bundle so it is always available, on any host.
+  const seed = structuredClone(seedJson) as unknown as Content;
   const saved = await readJson<Partial<Content>>(CONTENT_FILE);
   // Merge so newly added seed keys (and new home sections) show up for existing installs.
   const merged = { ...seed, ...(saved ?? {}) } as Content;
@@ -30,7 +29,7 @@ export async function saveContentKey<K extends ContentKey>(key: K, value: Conten
 
 export async function resetContent() {
   return serialize(async () => {
-    await fs.rm(path.join(DATA_DIR, CONTENT_FILE), { force: true });
+    await deleteJson(CONTENT_FILE);
   });
 }
 
